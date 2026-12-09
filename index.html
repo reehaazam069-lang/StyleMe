@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eadcff">
+<title>StyleMe — Create Your Look</title>
+<style>
+:root{--ink:#493b5d;--muted:#887b98;--lav:#c9a9f5;--lav2:#efe5ff;--pink:#ffdce9;--cream:#fffaf3;--line:#eadff5;--white:#fff;--shadow:0 16px 45px #6b4d8718}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fbf5ff,#fff7f2 55%,#f7f0ff);color:var(--ink);font-family:Inter,ui-rounded,"Trebuchet MS",Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,54px);max-width:1400px;margin:auto}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px;color:#7250a2}.brand span{color:#ed8db5}
+.top-actions{display:flex;gap:10px}.soft-btn,.primary-btn,.outline-btn{border:0;border-radius:14px;padding:11px 17px;font-weight:800}.soft-btn{background:#fff;border:1px solid var(--line);color:var(--ink)}.primary-btn{background:linear-gradient(135deg,#a87be4,#d28ac1);color:#fff;box-shadow:0 7px 18px #b17cda35}.outline-btn{background:#fff;color:#805eaa;border:1px solid #ddc8f5}
+main{max-width:1250px;margin:auto;padding:10px clamp(14px,3vw,34px) 48px}
+.hero{text-align:center;margin:10px auto 24px}.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:30px;color:#a16eb7;font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,55px);line-height:1.05;margin:13px 0 9px;letter-spacing:-2px}.hero p{color:var(--muted);margin:0;font-size:15px}
+.progress-wrap{max-width:920px;margin:24px auto 20px}.progress-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#8e7ba5;margin-bottom:8px}.progress{height:9px;background:#eee4f7;border-radius:20px;overflow:hidden}.progress>div{height:100%;width:10%;background:linear-gradient(90deg,#b58be9,#f0a6c7);border-radius:20px;transition:width .25s}
+.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:20px;align-items:stretch}
+.panel{background:#ffffffd9;border:1px solid #eee4f6;border-radius:26px;box-shadow:var(--shadow);padding:clamp(16px,2.5vw,25px)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h2{font-size:19px;margin:0}.step-tag{font-size:11px;font-weight:900;color:#986bb8;background:#f4eaff;padding:7px 10px;border-radius:20px}
+.preview{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#fff 0,#fff8fc 48%,#f5edff 100%);border-radius:21px;position:relative;overflow:hidden}
+.preview:before,.preview:after{content:"✦";position:absolute;color:#e8c8ed;font-size:24px}.preview:before{top:35px;left:12%}.preview:after{right:13%;bottom:60px}
+.avatar-svg{width:min(88%,330px);height:390px;overflow:visible;filter:drop-shadow(0 10px 8px #9c7aa522)}
+.preview-caption{font-size:12px;color:#a18eaf;margin-top:4px;font-weight:700}
+.editor{display:flex;flex-direction:column;min-height:460px}.step-title{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}.step-desc{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:310px;overflow:auto;padding:2px 3px 8px}
+.choice{border:1.5px solid #eee3f6;background:#fff;border-radius:16px;padding:12px 8px;min-height:82px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.15s}
+.choice:hover{transform:translateY(-2px);border-color:#c8a6ee}.choice.selected{border-color:#a87be4;background:#f7efff;box-shadow:0 0 0 3px #eadbfa}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #e8dced}.choice-icon{font-size:25px;line-height:1.1}.choice-name{font-size:11px;font-weight:800;text-align:center}
+.editor-bottom{margin-top:auto;padding-top:15px;display:flex;justify-content:space-between;gap:10px}.editor-bottom button{min-width:105px}
+.name-field{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;outline:none;color:var(--ink);margin:5px 0 12px}.name-field:focus{border-color:#b48be3}
+.final-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.gallery-section{margin-top:24px}.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.gallery-head h2{margin:0;font-size:21px}.gallery-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.gallery-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:10px;text-align:center}.gallery-card img{width:100%;height:150px;object-fit:contain;background:#faf6ff;border-radius:12px}.gallery-card strong{display:block;font-size:12px;margin-top:8px}.gallery-card small{color:var(--muted);font-size:10px}
+.empty{padding:24px;text-align:center;border:1px dashed #d9c7e9;border-radius:16px;color:#9989a8;font-size:13px;grid-column:1/-1}
+.notice{font-size:11px;color:#988aa3;line-height:1.5;margin:13px 2px 0}.footer{text-align:center;color:#a393ad;font-size:11px;padding:28px 10px 8px}
+.hidden{display:none!important}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.preview{min-height:400px}.editor{min-height:390px}.avatar-svg{height:340px}.topbar{padding-top:13px}.top-actions .soft-btn{padding:9px 11px;font-size:12px}}
+@media(max-width:420px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{min-height:370px}.avatar-svg{height:315px}.hero p{font-size:13px}.top-actions{gap:6px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Style<span>Me</span> ✿</div>
+  <div class="top-actions">
+    <button class="soft-btn" id="galleryJump">♡ My Gallery</button>
+    <button class="soft-btn" id="restartTop">↻ Restart</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <span class="eyebrow">YOUR LITTLE FASHION WORLD</span>
+    <h1>Make a look that's <span style="color:#b27bd1">so you.</span></h1>
+    <p>Choose your character, style every detail, and save your creation.</p>
+  </section>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span id="progressLabel">STEP 1 OF 10</span><span id="progressName">Character</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-head"><h2>Your character</h2><span class="step-tag" id="previewTag">LIVE PREVIEW</span></div>
+      <div class="preview">
+        <svg id="avatar" class="avatar-svg" viewBox="0 0 300 390" role="img" aria-label="Faceless fashion character preview">
+          <defs><linearGradient id="shirtGrad" x1="0" x2="1"><stop stop-color="#e9a6c9"/><stop offset="1" stop-color="#b58ce7"/></linearGradient></defs>
+          <ellipse cx="150" cy="367" rx="70" ry="10" fill="#e9dff0"/>
+          <g id="avatarDrawing"></g>
+        </svg>
+        <div class="preview-caption">Your look updates as you choose ✨</div>
+      </div>
+    </div>
+    <div class="panel editor">
+      <div class="panel-head"><h2>Style studio</h2><span class="step-tag" id="stepNumber">01 / 10</span></div>
+      <div id="stepContent"></div>
+      <div class="editor-bottom">
+        <button class="outline-btn" id="backBtn">← Back</button>
+        <button class="primary-btn" id="nextBtn">Next step →</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel gallery-section" id="gallery">
+    <div class="gallery-head"><div><h2>♡ My Gallery</h2><p>Your saved creations on this device</p></div><span class="step-tag" id="galleryCount">0 DESIGNS</span></div>
+    <div class="gallery-grid" id="galleryGrid"><div class="empty">Your gallery is waiting for its first StyleMe creation!</div></div>
+    <p class="notice">This version stores your gallery in this browser on this device. A shared World Gallery visible to everyone needs an online database and moderation, which GitHub Pages does not provide by itself.</p>
+  </section>
+  <div class="footer">Made with love and a little sparkle · StyleMe</div>
+</main>
+<script>
+const skinTones=[["Porcelain","#f7d9c5"],["Fair","#edc09f"],["Peach","#d99b75"],["Golden","#bd8055"],["Brown","#89563d"],["Deep","#57372f"]];
+const tops=[["Lilac tee","#c8a6ee"],["Pink blouse","#f4a9c8"],["Sky shirt","#9cc9e9"],["Mint top","#a9d9c7"],["Butter sweater","#f0d58c"],["Berry top","#bd7ca8"],["Cream shirt","#f3e8d4"],["Denim jacket","#6f91bd"],["Red hoodie","#d8757c"],["Starry top","#514b79"]];
+const pants=[["Lavender pants","#a88bd0"],["Blue jeans","#6286b4"],["Pink trousers","#e69abb"],["Cream pants","#e8d8bc"],["Mint pants","#83bca8"],["Black pants","#4c4656"],["Lilac skirt","#c7a2e6"],["Denim skirt","#6485aa"],["Brown trousers","#986e55"],["Wide-leg plum","#80618e"]];
+const hairs=[["Long waves","long"],["Short bob","bob"],["High pony","pony"],["Curly","curly"],["Braids","braid"],["Side sweep","sweep"]];
+const hairColors=[["Espresso","#38262b"],["Chocolate","#684334"],["Chestnut","#9a5e3f"],["Honey","#d5a34c"],["Blonde","#efd27d"],["Rose pink","#dc8eb7"],["Purple","#9770c8"],["Blue","#6d91c9"]];
+const shoes=[["Lilac sneakers","#a98bd4"],["Pink boots","#d989ad"],["White trainers","#eee8e8"],["Brown shoes","#936b54"],["Black boots","#45414e"],["Blue shoes","#6c91bd"]];
+const accessories=[
+ {key:"hairAcc",title:"Hair accessories",items:[["Pearl clips","✦"],["Pink bow","🎀"],["Flower pin","✿"],["Star pin","★"],["None","—"]]},
+ {key:"ears",title:"Ears",items:[["Pearl studs","●"],["Hoop earrings","◯"],["Star earrings","✧"],["None","—"]]},
+ {key:"brows",title:"Eyebrows",items:[["Soft brows","〰"],["Bold brows","⌁"],["None","—"]]},
+ {key:"hands",title:"Hands",items:[["Bracelet","◇"],["Wristband","▰"],["Ring","○"],["None","—"]]},
+ {key:"feet",title:"Feet",items:[["Anklet","✧"],["Socks","▤"],["None","—"]]},
+ {key:"faceAcc",title:"Face accessories",items:[["Glasses","⌕"],["Round glasses","◎"],["Freckles","· ·"],["None","—"]]},
+ {key:"waist",title:"Waist",items:[["Belt","═"],["Ribbon","🎀"],["Chain","⛓"],["None","—"]]}
+];
+const steps=[
+ {key:"gender",title:"Choose your character",desc:"Start with a simple human body shape. No facial features are drawn.",type:"choices",items:[["Girl","♀","girl"],["Boy","♂","boy"]]},
+ {key:"skin",title:"Choose a skin tone",desc:"Pick one of six skin colours for your character.",type:"swatches",items:skinTones},
+ {key:"hair",title:"Choose a hairstyle",desc:"Pick a hairstyle. You can change its colour in the next step.",type:"choices",items:hairs.map(x=>[x[0],"✿",x[1]])},
+ {key:"hairColor",title:"Choose a hair colour",desc:"Choose the colour that completes your hairstyle.",type:"swatches",items:hairColors},
+ {key:"top",title:"Pick a top",desc:"Ten separate tops to mix and match with your trousers.",type:"swatches",items:tops},
+ {key:"pants",title:"Pick trousers or a skirt",desc:"Choose a separate bottom to create your own outfit.",type:"swatches",items:pants},
+ ...accessories.map(a=>({key:a.key,title:a.title,desc:"Tap an option to add it to your character, or choose None.",type:"choices",items:a.items.map(x=>[x[0],x[1],x[0]])})),
+ {key:"shoes",title:"Choose your shoes",desc:"Finish your outfit with a pair of shoes.",type:"swatches",items:shoes},
+ {key:"finish",title:"Your StyleMe creation!",desc:"Add a creator nickname, then save your design or download the picture.",type:"finish"}
+];
+// Keep the requested steps sequential; gender, skin, hair, colour, top, bottom, 7 accessory groups, shoes, finish.
+let stepIndex=0;
+const state={gender:"girl",skin:"#edc09f",hair:"long",hairColor:"#684334",top:"#c8a6ee",pants:"#6286b4",hairAcc:"None",ears:"None",brows:"Soft brows",hands:"None",feet:"None",faceAcc:"None",waist:"None",shoe:"#a98bd4",creator:""};
+const allSteps=steps;
+const $=id=>document.getElementById(id);
+function currentKey(){return allSteps[stepIndex].key}
+function renderStep(){
+ const s=allSteps[stepIndex]; $("stepNumber").textContent=String(stepIndex+1).padStart(2,"0")+" / "+allSteps.length;
+ $("progressLabel").textContent=`STEP ${stepIndex+1} OF ${allSteps.length}`;$("progressName").textContent=s.title;$("progressBar").style.width=((stepIndex+1)/allSteps.length*100)+"%";
+ $("backBtn").disabled=stepIndex===0;$("backBtn").style.opacity=stepIndex===0?".45":"1";
+ $("nextBtn").textContent=stepIndex===allSteps.length-1?"Finish ✓":"Next step →";
+ let out=`<h3 class="step-title">${s.title}</h3><p class="step-desc">${s.desc}</p>`;
+ if(s.type==="finish"){
+  out+=`<label style="font-size:12px;font-weight:800">Designed by</label><input class="name-field" id="creatorName" maxlength="24" placeholder="Enter your nickname" value="${escapeHtml(state.creator)}"><div class="final-actions"><button class="primary-btn" id="saveBtn">♡ Save design</button><button class="outline-btn" id="downloadBtn">↓ Download picture</button></div><p class="notice">Your character is faceless by design. Saving adds it to My Gallery on this device.</p>`;
+ }else{
+  out+='<div class="choice-grid">';
+  s.items.forEach(item=>{
+   let key=s.key, val, label, visual;
+   if(s.type==="swatches"){label=item[0];val=item[1];visual=`<span class="swatch" style="background:${item[1]}"></span>`}
+   else {label=item[0];val=item[2];visual=`<span class="choice-icon">${item[1]}</span>`}
+   const selected=state[key]===val;
+   out+=`<button class="choice ${selected?"selected":""}" data-key="${key}" data-value="${escapeHtml(val)}">${visual}<span class="choice-name">${label}</span></button>`;
+  });out+="</div>";
+ }
+ $("stepContent").innerHTML=out;
+ document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.key]=b.dataset.value;renderStep();drawAvatar()}));
+ if($("creatorName"))$("creatorName").addEventListener("input",e=>state.creator=e.target.value);
+ if($("saveBtn"))$("saveBtn").addEventListener("click",saveDesign);
+ if($("downloadBtn"))$("downloadBtn").addEventListener("click",downloadAvatar);
+ drawAvatar();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawAvatar(){
+ const skin=state.skin,hair=state.hairColor,top=state.top,pants=state.pants,shoe=state.shoe;
+ let body="";
+ // Faceless head and neck
+ body+=`<rect x="136" y="103" width="28" height="38" rx="12" fill="${skin}"/>`;
+ body+=`<ellipse cx="150" cy="76" rx="43" ry="51" fill="${skin}" stroke="#9e6f5b" stroke-opacity=".12" stroke-width="2"/>`;
+ // hair silhouette behind head and hair style
+ const hairBack=state.hair==="long"||state.hair==="braid" ? `<path d="M108 76 Q96 8 150 12 Q208 10 194 83 L192 167 Q178 181 174 145 L176 72 Q151 45 125 73 L125 151 Q111 168 106 142Z" fill="${hair}"/>` :
+ state.hair==="pony"?`<path d="M110 67 Q104 9 153 15 Q202 12 191 79 L184 123 Q169 111 176 72 Q147 47 124 73Z" fill="${hair}"/><path d="M185 45 Q224 35 214 91 Q209 115 194 123 Q204 83 181 76Z" fill="${hair}"/>`:
+ `<path d="M107 78 Q99 11 151 14 Q204 12 194 78 L188 105 Q170 88 172 67 Q145 45 125 70 L117 105Z" fill="${hair}"/>`;
+ body+=hairBack;
+ // ears
+ body+=`<ellipse cx="106" cy="80" rx="8" ry="13" fill="${skin}"/><ellipse cx="194" cy="80" rx="8" ry="13" fill="${skin}"/>`;
+ // head is redrawn over hair base, blank face
+ body+=`<ellipse cx="150" cy="76" rx="42" ry="50" fill="${skin}"/>`;
+ // hair front
+ if(state.hair==="bob")body+=`<path d="M108 72 Q103 17 151 15 Q199 15 192 73 Q177 55 166 53 Q145 39 125 56 L112 83Z" fill="${hair}"/>`;
+ if(state.hair==="sweep")body+=`<path d="M108 67 Q100 15 154 14 Q202 16 192 70 Q170 31 134 55 Q118 70 108 91Z" fill="${hair}"/>`;
+ if(state.hair==="curly")body+=Array.from({length:11},(_,i)=>{let x=111+i*8;return `<circle cx="${x}" cy="${30+(i%3)*-3}" r="15" fill="${hair}"/>`}).join("");
+ if(state.hair==="braid")body+=`<path d="M110 69 Q96 119 115 156 M190 69 Q204 119 185 156" fill="none" stroke="${hair}" stroke-width="13" stroke-linecap="round"/>`;
+ // torso and arms
+ body+=`<path d="M128 130 Q105 132 96 155 L78 228 Q76 241 88 244 Q99 246 104 231 L124 176 L127 232 L173 232 L176 176 L196 231 Q201 246 213 244 Q225 241 222 228 L204 155 Q195 132 172 130Z" fill="${skin}"/>`;
+ // top overlay
+ body+=`<path d="M128 132 Q150 143 172 132 Q194 136 199 158 L184 224 Q150 237 116 224 L101 158 Q106 136 128 132Z" fill="${top}" stroke="#765b8a" stroke-opacity=".14" stroke-width="2"/>`;
+ // waist detail
+ if(state.waist!=="None")body+=`<path d="M115 220 Q150 229 185 220" stroke="#76506e" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ // hands
+ body+=`<ellipse cx="84" cy="247" rx="10" ry="13" fill="${skin}"/><ellipse cx="216" cy="247" rx="10" ry="13" fill="${skin}"/>`;
+ if(state.hands!=="None")body+=`<path d="M75 238 Q84 244 94 238 M206 238 Q216 244 225 238" stroke="#e6c66d" stroke-width="4" fill="none"/>`;
+ // pants / skirt
+ if(state.pants==="#c7a2e6"||state.pants==="#6485aa"){
+ body+=`<path d="M116 222 L184 222 L181 305 Q150 318 119 305Z" fill="${state.pants}"/><path d="M116 222 L150 228 L145 307 L120 307Z" fill="${state.pants}"/><path d="M184 222 L150 228 L155 307 L180 307Z" fill="${state.pants}"/>`;
+ }else{
+ body+=`<path d="M116 222 L184 222 L179 314 L157 314 L150 255 L143 314 L121 314Z" fill="${pants}" stroke="#594a6d" stroke-opacity=".1" stroke-width="2"/>`;
+ }
+ // shoes
+ body+=`<path d="M120 306 L144 306 L142 332 Q128 341 105 335 Q103 327 120 306Z" fill="${shoe}"/><path d="M157 306 L180 306 L195 335 Q173 341 158 332Z" fill="${shoe}"/>`;
+ // shoes soles
+ body+=`<path d="M106 335 Q126 342 143 333 M158 333 Q177 342 195 335" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ // Accessories: deliberately no facial features; optional glasses only if selected
+ if(state.faceAcc==="Glasses"||state.faceAcc==="Round glasses")body+=`<g fill="none" stroke="#6c536f" stroke-width="3"><circle cx="133" cy="77" r="12"/><circle cx="167" cy="77" r="12"/><path d="M145 77H155"/></g>`;
+ if(state.ears!=="None")body+=`<g fill="#f1d38b" stroke="#b18a53" stroke-width="1"><circle cx="106" cy="91" r="4"/><circle cx="194" cy="91" r="4"/></g>`;
+ if(state.hairAcc!=="None")body+=`<path d="M177 28 Q188 14 199 28 Q188 42 177 28Z" fill="#ed9fc1" stroke="#fff" stroke-width="2"/>`;
+ if(state.feet!=="None")body+=`<path d="M116 309H141 M159 309H183" stroke="#fff" stroke-width="5"/>`;
+ if(state.brows!=="None"){} // face remains blank: brow options are intentionally represented in the accessory picker only.
+ $("avatarDrawing").innerHTML=body;
+}
+function getGallery(){try{return JSON.parse(localStorage.getItem("styleme_gallery")||"[]")}catch(e){return []}}
+function saveDesign(){
+ state.creator=($("creatorName")?.value||state.creator||"StyleMe Creator").trim().slice(0,24);
+ const svg=$("avatar").outerHTML;
+ const data="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ const item={id:Date.now(),creator:state.creator||"StyleMe Creator",gender:state.gender,image:data,created:new Date().toLocaleDateString()};
+ const gallery=getGallery();gallery.unshift(item);
+ try{localStorage.setItem("styleme_gallery",JSON.stringify(gallery.slice(0,30)));renderGallery();alert("Your design is saved in My Gallery!");}
+ catch(e){alert("Browser storage is full. Download your picture to keep it.");}
+}
+function downloadAvatar(){
+ const svg=$("avatar").outerHTML.replace(/<svg /,'<svg xmlns="http://www.w3.org/2000/svg" ');
+ const blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="StyleMe-avatar.svg";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function renderGallery(){
+ const items=getGallery();$("galleryCount").textContent=items.length+" DESIGNS";
+ $("galleryGrid").innerHTML=items.length?items.map(x=>`<div class="gallery-card"><img src="${x.image}" alt="Saved StyleMe avatar"><strong>${escapeHtml(x.creator)}</strong><small>${escapeHtml(x.created)} · ${escapeHtml(x.gender)}</small></div>`).join(""):'<div class="empty">Your gallery is waiting for its first StyleMe creation!</div>';
+}
+$("backBtn").addEventListener("click",()=>{if(stepIndex>0){stepIndex--;renderStep()}});
+$("nextBtn").addEventListener("click",()=>{if(stepIndex<allSteps.length-1){stepIndex++;renderStep()}else{saveDesign()}});
+$("restartTop").addEventListener("click",()=>{if(confirm("Start a new character? Your saved gallery will stay.")){Object.assign(state,{gender:"girl",skin:"#edc09f",hair:"long",hairColor:"#684334",top:"#c8a6ee",pants:"#6286b4",hairAcc:"None",ears:"None",brows:"Soft brows",hands:"None",feet:"None",faceAcc:"None",waist:"None",shoe:"#a98bd4",creator:""});stepIndex=0;renderStep()}});
+$("galleryJump").addEventListener("click",()=>$("gallery").scrollIntoView({behavior:"smooth"}));
+renderStep();renderGallery();
+</script>
+</body></html>
